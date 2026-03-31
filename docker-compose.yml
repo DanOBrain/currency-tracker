@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: currency-tracker-backend
+    restart: always
+    environment:
+      - SECRET_KEY=${SECRET_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+      - EXCHANGE_RATE_API_KEY=${EXCHANGE_RATE_API_KEY}
+    volumes:
+      - ./backend/data:/app/data
+    ports:
+      - "8000:8000"
+    networks:
+      - currency-network
+
+  frontend:
+    build: ./frontend
+    container_name: currency-tracker-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - currency-network
+
+networks:
+  currency-network:
+    driver: bridge
